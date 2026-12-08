@@ -45,23 +45,21 @@ main.pack(expand=True, fill="both")
 loading_frame = tk.Frame(main, bg=BG)
 loading_frame.pack(expand=True, fill="both")
 
-brand = tk.Label(
+tk.Label(
     loading_frame,
     text="V O L T  |  D R I V E",
     font=("Arial", 15, "bold"),
     fg=BLUE,
     bg=BG
-)
-brand.pack(pady=(130, 25))
+).pack(pady=(130, 25))
 
-loading_text = tk.Label(
+tk.Label(
     loading_frame,
     text="INITIALIZING SYSTEMS",
     font=("Arial", 24, "bold"),
     fg=WHITE,
     bg=BG
-)
-loading_text.pack(pady=10)
+).pack(pady=10)
 
 status = tk.Label(
     loading_frame,
@@ -100,7 +98,7 @@ percentage.pack()
 
 
 # ==========================================
-# WELCOME / DASHBOARD SCREEN
+# WELCOME SCREEN
 # ==========================================
 
 welcome_frame = tk.Frame(main, bg=BG)
@@ -108,41 +106,38 @@ welcome_frame = tk.Frame(main, bg=BG)
 tk.Label(
     welcome_frame,
     text="V O L T  |  D R I V E",
-    font=("Arial", 13, "bold"),
+    font=("Arial", 15, "bold"),
     fg=BLUE,
     bg=BG
-).pack(pady=(20, 5))
+).pack(pady=(100, 35))
 
 welcome = tk.Label(
     welcome_frame,
     text="WELCOME BACK",
-    font=("Arial", 28, "bold"),
+    font=("Arial", 36, "bold"),
     fg=WHITE,
     bg=BG
 )
-welcome.pack(pady=2)
+welcome.pack(pady=10)
 
 driver = tk.Label(
     welcome_frame,
     text="Ready for the road, Driver.",
+    font=("Arial", 16),
+    fg=GRAY,
+    bg=BG
+)
+driver.pack(pady=5)
+
+# Date and time
+
+time_label = tk.Label(
+    welcome_frame,
     font=("Arial", 13),
     fg=GRAY,
     bg=BG
 )
-driver.pack(pady=2)
-
-
-# ==========================================
-# DATE AND TIME
-# ==========================================
-
-time_label = tk.Label(
-    welcome_frame,
-    font=("Arial", 11),
-    fg=GRAY,
-    bg=BG
-)
-time_label.pack(pady=5)
+time_label.pack(pady=30)
 
 
 def update_time():
@@ -157,32 +152,42 @@ update_time()
 
 
 # ==========================================
-# FUEL SYSTEM HEADER
+# DASHBOARD SCREEN
 # ==========================================
 
+dashboard_frame = tk.Frame(main, bg=BG)
+
 tk.Label(
-    welcome_frame,
+    dashboard_frame,
+    text="V O L T  |  D R I V E",
+    font=("Arial", 13, "bold"),
+    fg=BLUE,
+    bg=BG
+).pack(pady=(15, 5))
+
+tk.Label(
+    dashboard_frame,
     text="VEHICLE STATUS",
     font=("Arial", 10, "bold"),
     fg=CYAN,
     bg=BG
-).pack(pady=(12, 0))
+).pack()
 
 tk.Label(
-    welcome_frame,
+    dashboard_frame,
     text="FUEL LEVEL",
-    font=("Arial", 19, "bold"),
+    font=("Arial", 21, "bold"),
     fg=WHITE,
     bg=BG
-).pack(pady=2)
+).pack(pady=3)
 
 
 # ==========================================
-# FUEL GAUGE
+# GAS GAUGE
 # ==========================================
 
 canvas = tk.Canvas(
-    welcome_frame,
+    dashboard_frame,
     width=430,
     height=195,
     bg=BG,
@@ -210,7 +215,7 @@ def draw_gauge(value):
         width=22
     )
 
-    # Teal fuel fill - left to right
+    # Teal fuel fill
     if value > 0:
         canvas.create_arc(
             x1, y1, x2, y2,
@@ -221,7 +226,7 @@ def draw_gauge(value):
             width=22
         )
 
-    # Fuel percentage
+    # Percentage
     canvas.create_text(
         215, 115,
         text=f"{int(value)}%",
@@ -252,11 +257,11 @@ def draw_gauge(value):
 
 
 # ==========================================
-# FUEL INFORMATION PANEL
+# FUEL INFORMATION
 # ==========================================
 
 info = tk.Frame(
-    welcome_frame,
+    dashboard_frame,
     bg=PANEL
 )
 info.pack(pady=5)
@@ -303,7 +308,7 @@ tk.Label(
 
 
 # ==========================================
-# UPDATE FUEL SYSTEM
+# UPDATE FUEL
 # ==========================================
 
 def update_fuel(value):
@@ -331,7 +336,7 @@ def update_fuel(value):
 # ==========================================
 
 tk.Label(
-    welcome_frame,
+    dashboard_frame,
     text="FUEL LEVEL ADJUSTMENT | BETA TEST",
     font=("Arial", 8, "bold"),
     fg=GRAY,
@@ -339,7 +344,7 @@ tk.Label(
 ).pack(pady=(5, 0))
 
 slider = tk.Scale(
-    welcome_frame,
+    dashboard_frame,
     from_=0,
     to=100,
     orient="horizontal",
@@ -353,9 +358,21 @@ slider = tk.Scale(
     length=350,
     sliderrelief="flat"
 )
-
 slider.set(fuel)
 slider.pack(pady=0)
+
+
+# ==========================================
+# DASHBOARD FOOTER
+# ==========================================
+
+tk.Label(
+    dashboard_frame,
+    text="DRIVE SMART  •  DRIVE SAFE  |  FUEL SYSTEM ONLINE",
+    font=("Arial", 8, "bold"),
+    fg="#435366",
+    bg=BG
+).pack(side="bottom", pady=8)
 
 
 # ==========================================
@@ -363,17 +380,23 @@ slider.pack(pady=0)
 # ==========================================
 
 def start_drive():
-    welcome.config(text="ENJOY THE DRIVE")
-    driver.config(
-        text="All systems ready. Have a safe trip!"
+
+    welcome_frame.pack_forget()
+
+    dashboard_frame.pack(
+        expand=True,
+        fill="both"
     )
-    start_button.pack_forget()
+
+    update_fuel(fuel)
+
+    slider.set(fuel)
 
 
 start_button = tk.Button(
     welcome_frame,
     text="   START DRIVE   ",
-    font=("Arial", 11, "bold"),
+    font=("Arial", 13, "bold"),
     fg=BG,
     bg=BLUE,
     activebackground=WHITE,
@@ -381,24 +404,10 @@ start_button = tk.Button(
     relief="flat",
     cursor="hand2",
     command=start_drive,
-    padx=15,
-    pady=8
+    padx=20,
+    pady=12
 )
-
-start_button.pack(pady=5)
-
-
-# ==========================================
-# FOOTER
-# ==========================================
-
-tk.Label(
-    welcome_frame,
-    text="DRIVE SMART  •  DRIVE SAFE  |  FUEL SYSTEM ONLINE",
-    font=("Arial", 8, "bold"),
-    fg="#435366",
-    bg=BG
-).pack(side="bottom", pady=8)
+start_button.pack(pady=30)
 
 
 # ==========================================
@@ -433,14 +442,15 @@ def load():
 
     else:
         loading_frame.pack_forget()
-        welcome_frame.pack(expand=True, fill="both")
+        welcome_frame.pack(
+            expand=True,
+            fill="both"
+        )
 
 
 # ==========================================
 # START APPLICATION
 # ==========================================
-
-update_fuel(fuel)
 
 root.after(500, load)
 
