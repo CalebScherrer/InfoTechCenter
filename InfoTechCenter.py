@@ -1,27 +1,46 @@
 
+
 import tkinter as tk
 from datetime import datetime
 
-# Window setup
-root = tk.Tk()
-root.title("Vehicle Welcome")
-root.geometry("900x550")
-root.configure(bg="#080D14")
-root.resizable(False, False)
+# ==========================================
+# VEHICLE SETTINGS
+# ==========================================
 
-# Colors
+TANK_SIZE = 15
+MPG = 28
+fuel = 75
+
+# ==========================================
+# COLORS
+# ==========================================
+
 BG = "#080D14"
+PANEL = "#101D2A"
 BLUE = "#00CFFF"
+CYAN = "#00D9B5"
 WHITE = "#FFFFFF"
 GRAY = "#8493A5"
+DARK = "#243747"
+RED = "#FF4545"
 
-# Main container
+# ==========================================
+# MAIN WINDOW
+# ==========================================
+
+root = tk.Tk()
+root.title("VOLT | DRIVE")
+root.geometry("900x650")
+root.configure(bg=BG)
+root.resizable(False, False)
+
 main = tk.Frame(root, bg=BG)
 main.pack(expand=True, fill="both")
 
-# -------------------------
+
+# ==========================================
 # LOADING SCREEN
-# -------------------------
+# ==========================================
 
 loading_frame = tk.Frame(main, bg=BG)
 loading_frame.pack(expand=True, fill="both")
@@ -53,7 +72,6 @@ status = tk.Label(
 )
 status.pack(pady=10)
 
-# Progress bar background
 bar_bg = tk.Frame(
     loading_frame,
     bg="#1B2938",
@@ -63,7 +81,6 @@ bar_bg = tk.Frame(
 bar_bg.pack(pady=25)
 bar_bg.pack_propagate(False)
 
-# Progress bar fill
 progress = tk.Frame(
     bar_bg,
     bg=BLUE,
@@ -81,9 +98,10 @@ percentage = tk.Label(
 )
 percentage.pack()
 
-# -------------------------
-# WELCOME PAGE
-# -------------------------
+
+# ==========================================
+# WELCOME / DASHBOARD SCREEN
+# ==========================================
 
 welcome_frame = tk.Frame(main, bg=BG)
 
@@ -93,34 +111,39 @@ tk.Label(
     font=("Arial", 13, "bold"),
     fg=BLUE,
     bg=BG
-).pack(pady=(65, 25))
+).pack(pady=(20, 5))
 
 welcome = tk.Label(
     welcome_frame,
     text="WELCOME BACK",
-    font=("Arial", 34, "bold"),
+    font=("Arial", 28, "bold"),
     fg=WHITE,
     bg=BG
 )
-welcome.pack(pady=10)
+welcome.pack(pady=2)
 
 driver = tk.Label(
     welcome_frame,
     text="Ready for the road, Driver.",
-    font=("Arial", 16),
-    fg=GRAY,
-    bg=BG
-)
-driver.pack(pady=5)
-
-# Date and time
-time_label = tk.Label(
-    welcome_frame,
     font=("Arial", 13),
     fg=GRAY,
     bg=BG
 )
-time_label.pack(pady=25)
+driver.pack(pady=2)
+
+
+# ==========================================
+# DATE AND TIME
+# ==========================================
+
+time_label = tk.Label(
+    welcome_frame,
+    font=("Arial", 11),
+    fg=GRAY,
+    bg=BG
+)
+time_label.pack(pady=5)
+
 
 def update_time():
     now = datetime.now()
@@ -129,18 +152,228 @@ def update_time():
     )
     root.after(1000, update_time)
 
+
 update_time()
 
-# Start button
+
+# ==========================================
+# FUEL SYSTEM HEADER
+# ==========================================
+
+tk.Label(
+    welcome_frame,
+    text="VEHICLE STATUS",
+    font=("Arial", 10, "bold"),
+    fg=CYAN,
+    bg=BG
+).pack(pady=(12, 0))
+
+tk.Label(
+    welcome_frame,
+    text="FUEL LEVEL",
+    font=("Arial", 19, "bold"),
+    fg=WHITE,
+    bg=BG
+).pack(pady=2)
+
+
+# ==========================================
+# FUEL GAUGE
+# ==========================================
+
+canvas = tk.Canvas(
+    welcome_frame,
+    width=430,
+    height=195,
+    bg=BG,
+    highlightthickness=0
+)
+canvas.pack(pady=0)
+
+
+def draw_gauge(value):
+
+    canvas.delete("all")
+
+    x1, y1 = 55, 5
+    x2, y2 = 375, 325
+
+    value = max(0, min(100, value))
+
+    # Background semicircle
+    canvas.create_arc(
+        x1, y1, x2, y2,
+        start=0,
+        extent=180,
+        style=tk.ARC,
+        outline=DARK,
+        width=22
+    )
+
+    # Teal fuel fill - left to right
+    if value > 0:
+        canvas.create_arc(
+            x1, y1, x2, y2,
+            start=180,
+            extent=-180 * (value / 100),
+            style=tk.ARC,
+            outline=CYAN,
+            width=22
+        )
+
+    # Fuel percentage
+    canvas.create_text(
+        215, 115,
+        text=f"{int(value)}%",
+        font=("Arial", 38, "bold"),
+        fill=WHITE
+    )
+
+    canvas.create_text(
+        215, 150,
+        text="FUEL REMAINING",
+        font=("Arial", 9, "bold"),
+        fill=GRAY
+    )
+
+    canvas.create_text(
+        48, 177,
+        text="E",
+        font=("Arial", 13, "bold"),
+        fill=GRAY
+    )
+
+    canvas.create_text(
+        382, 177,
+        text="F",
+        font=("Arial", 13, "bold"),
+        fill=GRAY
+    )
+
+
+# ==========================================
+# FUEL INFORMATION PANEL
+# ==========================================
+
+info = tk.Frame(
+    welcome_frame,
+    bg=PANEL
+)
+info.pack(pady=5)
+
+miles_label = tk.Label(
+    info,
+    text="315",
+    font=("Arial", 27, "bold"),
+    fg=CYAN,
+    bg=PANEL
+)
+miles_label.grid(
+    row=0, column=0,
+    padx=55, pady=(10, 0)
+)
+
+tk.Label(
+    info,
+    text="MILES TO EMPTY",
+    font=("Arial", 9, "bold"),
+    fg=GRAY,
+    bg=PANEL
+).grid(row=1, column=0, pady=(0, 10))
+
+gallons_label = tk.Label(
+    info,
+    text="11.25 GAL",
+    font=("Arial", 19, "bold"),
+    fg=WHITE,
+    bg=PANEL
+)
+gallons_label.grid(
+    row=0, column=1,
+    padx=40, pady=(10, 0)
+)
+
+tk.Label(
+    info,
+    text="FUEL IN TANK",
+    font=("Arial", 9, "bold"),
+    fg=GRAY,
+    bg=PANEL
+).grid(row=1, column=1, pady=(0, 10))
+
+
+# ==========================================
+# UPDATE FUEL SYSTEM
+# ==========================================
+
+def update_fuel(value):
+
+    global fuel
+
+    fuel = float(value)
+
+    gallons = TANK_SIZE * fuel / 100
+    miles = gallons * MPG
+
+    draw_gauge(fuel)
+
+    miles_label.config(text=str(int(miles)))
+    gallons_label.config(text=f"{gallons:.2f} GAL")
+
+    if fuel <= 15:
+        miles_label.config(fg=RED)
+    else:
+        miles_label.config(fg=CYAN)
+
+
+# ==========================================
+# FUEL ADJUSTMENT SLIDER
+# ==========================================
+
+tk.Label(
+    welcome_frame,
+    text="FUEL LEVEL ADJUSTMENT | BETA TEST",
+    font=("Arial", 8, "bold"),
+    fg=GRAY,
+    bg=BG
+).pack(pady=(5, 0))
+
+slider = tk.Scale(
+    welcome_frame,
+    from_=0,
+    to=100,
+    orient="horizontal",
+    command=update_fuel,
+    bg=BG,
+    fg=WHITE,
+    troughcolor=DARK,
+    activebackground=CYAN,
+    highlightthickness=0,
+    showvalue=False,
+    length=350,
+    sliderrelief="flat"
+)
+
+slider.set(fuel)
+slider.pack(pady=0)
+
+
+# ==========================================
+# START DRIVE BUTTON
+# ==========================================
+
 def start_drive():
     welcome.config(text="ENJOY THE DRIVE")
-    driver.config(text="All systems ready. Have a safe trip!")
+    driver.config(
+        text="All systems ready. Have a safe trip!"
+    )
     start_button.pack_forget()
+
 
 start_button = tk.Button(
     welcome_frame,
     text="   START DRIVE   ",
-    font=("Arial", 13, "bold"),
+    font=("Arial", 11, "bold"),
     fg=BG,
     bg=BLUE,
     activebackground=WHITE,
@@ -148,30 +381,39 @@ start_button = tk.Button(
     relief="flat",
     cursor="hand2",
     command=start_drive,
-    padx=20,
-    pady=12
+    padx=15,
+    pady=8
 )
-start_button.pack(pady=30)
 
-# Footer
+start_button.pack(pady=5)
+
+
+# ==========================================
+# FOOTER
+# ==========================================
+
 tk.Label(
     welcome_frame,
-    text="DRIVE SMART  •  DRIVE SAFE",
-    font=("Arial", 9, "bold"),
+    text="DRIVE SMART  •  DRIVE SAFE  |  FUEL SYSTEM ONLINE",
+    font=("Arial", 8, "bold"),
     fg="#435366",
     bg=BG
-).pack(side="bottom", pady=20)
+).pack(side="bottom", pady=8)
 
-# -------------------------
+
+# ==========================================
 # LOADING ANIMATION
-# -------------------------
+# ==========================================
 
 current_progress = 0
 
+
 def load():
+
     global current_progress
 
     if current_progress <= 100:
+
         width = int(350 * current_progress / 100)
 
         progress.config(width=width)
@@ -193,16 +435,13 @@ def load():
         loading_frame.pack_forget()
         welcome_frame.pack(expand=True, fill="both")
 
-# Start loading animation
+
+# ==========================================
+# START APPLICATION
+# ==========================================
+
+update_fuel(fuel)
+
 root.after(500, load)
 
 root.mainloop()
-
-
-
-
-
-
-
-
-
