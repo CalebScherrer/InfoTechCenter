@@ -31,12 +31,31 @@ RED = "#FF4545"
 root = tk.Tk()
 root.title("VOLT | DRIVE")
 root.geometry("900x650")
+root.minsize(650, 500)
 root.configure(bg=BG)
-root.resizable(False, False)
+
+# Allow window resizing
+root.resizable(True, True)
+
+# Full-screen mode
+fullscreen = False
+
+def toggle_fullscreen(event=None):
+    global fullscreen
+    fullscreen = not fullscreen
+    root.attributes("-fullscreen", fullscreen)
+
+def exit_fullscreen(event=None):
+    global fullscreen
+    fullscreen = False
+    root.attributes("-fullscreen", False)
+
+# Keyboard shortcuts
+root.bind("<F11>", toggle_fullscreen)
+root.bind("<Escape>", exit_fullscreen)
 
 main = tk.Frame(root, bg=BG)
 main.pack(expand=True, fill="both")
-
 
 # ==========================================
 # LOADING SCREEN
@@ -193,8 +212,7 @@ canvas = tk.Canvas(
     bg=BG,
     highlightthickness=0
 )
-canvas.pack(pady=0)
-
+canvas.pack(pady=0, expand=True)
 
 def draw_gauge(value):
 
