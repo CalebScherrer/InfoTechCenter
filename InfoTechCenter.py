@@ -240,7 +240,7 @@ tk.Label(
 ).pack(pady=5)
 
 # ==========================================
-# GAS GAUGE
+# GAS GAUGE CANVAS
 # ==========================================
 
 canvas = tk.Canvas(
@@ -250,7 +250,11 @@ canvas = tk.Canvas(
     bg=PANEL,
     highlightthickness=0
 )
+
 canvas.pack(fill="x", padx=10, pady=5)
+# ==========================================
+# GAS GAUGE
+# ==========================================
 
 def draw_gauge(value):
     canvas.delete("all")
@@ -266,7 +270,7 @@ def draw_gauge(value):
     x1 = center - radius
     x2 = center + radius
     y1 = 5
-    y2 = 2 * radius + 5
+    y2 = y1 + radius * 2
 
     value = max(0, min(100, value))
 
@@ -274,13 +278,13 @@ def draw_gauge(value):
     canvas.create_arc(
         x1, y1, x2, y2,
         start=180,
-        extent=180,
+        extent=-180,
         style=tk.ARC,
         outline=DARK,
         width=20
     )
 
-    # Fuel fill
+    # Teal fuel fill
     if value > 0:
         canvas.create_arc(
             x1, y1, x2, y2,
@@ -291,6 +295,7 @@ def draw_gauge(value):
             width=20
         )
 
+    # Percentage
     canvas.create_text(
         center,
         radius * 0.75,
@@ -299,6 +304,7 @@ def draw_gauge(value):
         fill=WHITE
     )
 
+    # Fuel remaining
     canvas.create_text(
         center,
         radius * 1.05,
@@ -307,6 +313,7 @@ def draw_gauge(value):
         fill=GRAY
     )
 
+    # Empty indicator
     canvas.create_text(
         center - radius - 5,
         radius + 40,
@@ -315,6 +322,7 @@ def draw_gauge(value):
         fill=GRAY
     )
 
+    # Full indicator
     canvas.create_text(
         center + radius + 5,
         radius + 40,
@@ -322,6 +330,7 @@ def draw_gauge(value):
         font=("Arial", 13, "bold"),
         fill=GRAY
     )
+
 
 # ==========================================
 # FUEL INFORMATION
