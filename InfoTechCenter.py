@@ -1,6 +1,7 @@
 
 
 import tkinter as tk
+import random
 from datetime import datetime
 
 # ==========================================
@@ -30,14 +31,11 @@ RED = "#FF4545"
 
 root = tk.Tk()
 root.title("VOLT | DRIVE")
-root.geometry("900x650")
-root.minsize(650, 500)
+root.geometry("1100x750")
+root.minsize(750, 600)
 root.configure(bg=BG)
-
-# Allow window resizing
 root.resizable(True, True)
 
-# Full-screen mode
 fullscreen = False
 
 def toggle_fullscreen(event=None):
@@ -50,32 +48,35 @@ def exit_fullscreen(event=None):
     fullscreen = False
     root.attributes("-fullscreen", False)
 
-# Keyboard shortcuts
 root.bind("<F11>", toggle_fullscreen)
 root.bind("<Escape>", exit_fullscreen)
 
+# ==========================================
+# MAIN CONTAINER
+# ==========================================
+
 main = tk.Frame(root, bg=BG)
-main.pack(expand=True, fill="both")
+main.pack(fill="both", expand=True)
 
 # ==========================================
 # LOADING SCREEN
 # ==========================================
 
 loading_frame = tk.Frame(main, bg=BG)
-loading_frame.pack(expand=True, fill="both")
+loading_frame.pack(fill="both", expand=True)
 
 tk.Label(
     loading_frame,
     text="V O L T  |  D R I V E",
-    font=("Arial", 15, "bold"),
+    font=("Arial", 16, "bold"),
     fg=BLUE,
     bg=BG
-).pack(pady=(130, 25))
+).pack(pady=(150, 30))
 
 tk.Label(
     loading_frame,
     text="INITIALIZING SYSTEMS",
-    font=("Arial", 24, "bold"),
+    font=("Arial", 26, "bold"),
     fg=WHITE,
     bg=BG
 ).pack(pady=10)
@@ -91,9 +92,9 @@ status.pack(pady=10)
 
 bar_bg = tk.Frame(
     loading_frame,
-    bg="#1B2938",
+    bg=DARK,
     width=350,
-    height=5
+    height=6
 )
 bar_bg.pack(pady=25)
 bar_bg.pack_propagate(False)
@@ -102,7 +103,7 @@ progress = tk.Frame(
     bar_bg,
     bg=BLUE,
     width=0,
-    height=5
+    height=6
 )
 progress.pack(side="left")
 
@@ -115,7 +116,6 @@ percentage = tk.Label(
 )
 percentage.pack()
 
-
 # ==========================================
 # WELCOME SCREEN
 # ==========================================
@@ -125,30 +125,26 @@ welcome_frame = tk.Frame(main, bg=BG)
 tk.Label(
     welcome_frame,
     text="V O L T  |  D R I V E",
-    font=("Arial", 15, "bold"),
+    font=("Arial", 16, "bold"),
     fg=BLUE,
     bg=BG
-).pack(pady=(100, 35))
+).pack(pady=(110, 35))
 
-welcome = tk.Label(
+tk.Label(
     welcome_frame,
     text="WELCOME BACK",
-    font=("Arial", 36, "bold"),
+    font=("Arial", 38, "bold"),
     fg=WHITE,
     bg=BG
-)
-welcome.pack(pady=10)
+).pack(pady=10)
 
-driver = tk.Label(
+tk.Label(
     welcome_frame,
     text="Ready for the road, Driver.",
     font=("Arial", 16),
     fg=GRAY,
     bg=BG
-)
-driver.pack(pady=5)
-
-# Date and time
+).pack(pady=5)
 
 time_label = tk.Label(
     welcome_frame,
@@ -158,7 +154,6 @@ time_label = tk.Label(
 )
 time_label.pack(pady=30)
 
-
 def update_time():
     now = datetime.now()
     time_label.config(
@@ -166,74 +161,126 @@ def update_time():
     )
     root.after(1000, update_time)
 
-
 update_time()
 
-
 # ==========================================
-# DASHBOARD SCREEN
+# DASHBOARD
 # ==========================================
 
 dashboard_frame = tk.Frame(main, bg=BG)
 
-tk.Label(
-    dashboard_frame,
-    text="V O L T  |  D R I V E",
-    font=("Arial", 13, "bold"),
-    fg=BLUE,
-    bg=BG
-).pack(pady=(15, 5))
+# Header
+
+header = tk.Frame(dashboard_frame, bg=BG)
+header.pack(fill="x", padx=25, pady=(15, 5))
 
 tk.Label(
-    dashboard_frame,
+    header,
+    text="V O L T  |  D R I V E",
+    font=("Arial", 16, "bold"),
+    fg=BLUE,
+    bg=BG
+).pack(side="left")
+
+tk.Label(
+    header,
     text="VEHICLE STATUS",
     font=("Arial", 10, "bold"),
     fg=CYAN,
     bg=BG
-).pack()
+).pack(side="right")
+
+tk.Frame(
+    dashboard_frame,
+    bg=DARK,
+    height=2
+).pack(fill="x", padx=25, pady=8)
+
+# ==========================================
+# DASHBOARD PANELS
+# ==========================================
+
+panels = tk.Frame(dashboard_frame, bg=BG)
+panels.pack(fill="both", expand=True, padx=20, pady=10)
+
+panels.grid_columnconfigure(0, weight=1)
+panels.grid_columnconfigure(1, weight=1)
+panels.grid_rowconfigure(0, weight=1)
+
+# ==========================================
+# FUEL PANEL
+# ==========================================
+
+fuel_panel = tk.Frame(
+    panels,
+    bg=PANEL
+)
+fuel_panel.grid(
+    row=0,
+    column=0,
+    sticky="nsew",
+    padx=7,
+    pady=5
+)
 
 tk.Label(
-    dashboard_frame,
+    fuel_panel,
+    text="FUEL SYSTEM",
+    font=("Arial", 11, "bold"),
+    fg=CYAN,
+    bg=PANEL
+).pack(pady=(20, 5))
+
+tk.Label(
+    fuel_panel,
     text="FUEL LEVEL",
     font=("Arial", 21, "bold"),
     fg=WHITE,
-    bg=BG
-).pack(pady=3)
-
+    bg=PANEL
+).pack(pady=5)
 
 # ==========================================
 # GAS GAUGE
 # ==========================================
 
 canvas = tk.Canvas(
-    dashboard_frame,
-    width=430,
-    height=195,
-    bg=BG,
+    fuel_panel,
+    width=400,
+    height=220,
+    bg=PANEL,
     highlightthickness=0
 )
-canvas.pack(pady=0, expand=True)
+canvas.pack(fill="x", padx=10, pady=5)
 
 def draw_gauge(value):
-
     canvas.delete("all")
 
-    x1, y1 = 55, 5
-    x2, y2 = 375, 325
+    width = canvas.winfo_width()
+
+    if width < 100:
+        width = 400
+
+    center = width / 2
+    radius = min(width * 0.39, 170)
+
+    x1 = center - radius
+    x2 = center + radius
+    y1 = 5
+    y2 = 2 * radius + 5
 
     value = max(0, min(100, value))
 
     # Background semicircle
     canvas.create_arc(
         x1, y1, x2, y2,
-        start=0,
+        start=180,
         extent=180,
         style=tk.ARC,
         outline=DARK,
-        width=22
+        width=20
     )
 
-    # Teal fuel fill
+    # Fuel fill
     if value > 0:
         canvas.create_arc(
             x1, y1, x2, y2,
@@ -241,96 +288,93 @@ def draw_gauge(value):
             extent=-180 * (value / 100),
             style=tk.ARC,
             outline=CYAN,
-            width=22
+            width=20
         )
 
-    # Percentage
     canvas.create_text(
-        215, 115,
+        center,
+        radius * 0.75,
         text=f"{int(value)}%",
-        font=("Arial", 38, "bold"),
+        font=("Arial", 36, "bold"),
         fill=WHITE
     )
 
     canvas.create_text(
-        215, 150,
+        center,
+        radius * 1.05,
         text="FUEL REMAINING",
         font=("Arial", 9, "bold"),
         fill=GRAY
     )
 
     canvas.create_text(
-        48, 177,
+        center - radius - 5,
+        radius + 40,
         text="E",
         font=("Arial", 13, "bold"),
         fill=GRAY
     )
 
     canvas.create_text(
-        382, 177,
+        center + radius + 5,
+        radius + 40,
         text="F",
         font=("Arial", 13, "bold"),
         fill=GRAY
     )
 
-
 # ==========================================
 # FUEL INFORMATION
 # ==========================================
 
-info = tk.Frame(
-    dashboard_frame,
-    bg=PANEL
+fuel_info = tk.Frame(
+    fuel_panel,
+    bg=BG
 )
-info.pack(pady=5)
+fuel_info.pack(fill="x", padx=15, pady=10)
+
+fuel_info.grid_columnconfigure(0, weight=1)
+fuel_info.grid_columnconfigure(1, weight=1)
 
 miles_label = tk.Label(
-    info,
+    fuel_info,
     text="315",
     font=("Arial", 27, "bold"),
     fg=CYAN,
-    bg=PANEL
+    bg=BG
 )
-miles_label.grid(
-    row=0, column=0,
-    padx=55, pady=(10, 0)
-)
+miles_label.grid(row=0, column=0, pady=(12, 0))
 
 tk.Label(
-    info,
+    fuel_info,
     text="MILES TO EMPTY",
     font=("Arial", 9, "bold"),
     fg=GRAY,
-    bg=PANEL
-).grid(row=1, column=0, pady=(0, 10))
+    bg=BG
+).grid(row=1, column=0, pady=(0, 12))
 
 gallons_label = tk.Label(
-    info,
+    fuel_info,
     text="11.25 GAL",
-    font=("Arial", 19, "bold"),
-    fg=WHITE,
-    bg=PANEL
+    font=("Arial", 27, "bold"),
+    fg=CYAN,
+    bg=BG
 )
-gallons_label.grid(
-    row=0, column=1,
-    padx=40, pady=(10, 0)
-)
+gallons_label.grid(row=0, column=1, pady=(12, 0))
 
 tk.Label(
-    info,
+    fuel_info,
     text="FUEL IN TANK",
     font=("Arial", 9, "bold"),
     fg=GRAY,
-    bg=PANEL
-).grid(row=1, column=1, pady=(0, 10))
-
+    bg=BG
+).grid(row=1, column=1, pady=(0, 12))
 
 # ==========================================
 # UPDATE FUEL
 # ==========================================
 
 def update_fuel(value):
-
     global fuel
 
     fuel = float(value)
@@ -348,37 +392,290 @@ def update_fuel(value):
     else:
         miles_label.config(fg=CYAN)
 
-
 # ==========================================
-# FUEL ADJUSTMENT SLIDER
+# FUEL ADJUSTMENT
 # ==========================================
 
 tk.Label(
-    dashboard_frame,
+    fuel_panel,
     text="FUEL LEVEL ADJUSTMENT | BETA TEST",
     font=("Arial", 8, "bold"),
     fg=GRAY,
-    bg=BG
-).pack(pady=(5, 0))
+    bg=PANEL
+).pack(pady=(10, 0))
 
 slider = tk.Scale(
-    dashboard_frame,
+    fuel_panel,
     from_=0,
     to=100,
     orient="horizontal",
     command=update_fuel,
-    bg=BG,
+    bg=PANEL,
     fg=WHITE,
     troughcolor=DARK,
     activebackground=CYAN,
     highlightthickness=0,
     showvalue=False,
-    length=350,
-    sliderrelief="flat"
+    length=300
 )
 slider.set(fuel)
-slider.pack(pady=0)
+slider.pack(pady=5)
 
+# Redraw gauge when the window changes size
+canvas.bind(
+    "<Configure>",
+    lambda event: draw_gauge(fuel)
+)
+
+# ==========================================
+# WEATHER DATA
+# ==========================================
+
+weather_options = [
+    {
+        "condition": "Sunny",
+        "icon": "SUN",
+        "temp_range": (65, 85),
+        "rain": (0, 10),
+        "snow": (0, 0)
+    },
+    {
+        "condition": "Partly Cloudy",
+        "icon": "PARTLY CLOUDY",
+        "temp_range": (55, 78),
+        "rain": (5, 25),
+        "snow": (0, 0)
+    },
+    {
+        "condition": "Cloudy",
+        "icon": "CLOUDY",
+        "temp_range": (45, 65),
+        "rain": (10, 35),
+        "snow": (0, 5)
+    },
+    {
+        "condition": "Rainy",
+        "icon": "RAIN",
+        "temp_range": (40, 65),
+        "rain": (65, 95),
+        "snow": (0, 0)
+    },
+    {
+        "condition": "Snowy",
+        "icon": "SNOW",
+        "temp_range": (15, 34),
+        "rain": (0, 5),
+        "snow": (60, 95)
+    }
+]
+
+# ==========================================
+# WEATHER PANEL
+# ==========================================
+
+weather_panel = tk.Frame(
+    panels,
+    bg=PANEL
+)
+weather_panel.grid(
+    row=0,
+    column=1,
+    sticky="nsew",
+    padx=7,
+    pady=5
+)
+
+tk.Label(
+    weather_panel,
+    text="VEHICLE WEATHER",
+    font=("Arial", 19, "bold"),
+    fg=WHITE,
+    bg=PANEL
+).pack(pady=(25, 5))
+
+tk.Label(
+    weather_panel,
+    text="SIMULATED CONDITIONS",
+    font=("Arial", 9, "bold"),
+    fg=CYAN,
+    bg=PANEL
+).pack()
+
+tk.Frame(
+    weather_panel,
+    bg=DARK,
+    height=2
+).pack(fill="x", padx=25, pady=15)
+
+tk.Label(
+    weather_panel,
+    text="CURRENT CONDITIONS",
+    font=("Arial", 10, "bold"),
+    fg=GRAY,
+    bg=PANEL
+).pack()
+
+date_label = tk.Label(
+    weather_panel,
+    text=datetime.now().strftime("%A, %B %d"),
+    font=("Arial", 11),
+    fg=GRAY,
+    bg=PANEL
+)
+date_label.pack(pady=5)
+
+condition_icon = tk.Label(
+    weather_panel,
+    text="SUN",
+    font=("Arial", 20, "bold"),
+    fg=CYAN,
+    bg=PANEL
+)
+condition_icon.pack(pady=10)
+
+condition_label = tk.Label(
+    weather_panel,
+    text="Sunny",
+    font=("Arial", 20, "bold"),
+    fg=WHITE,
+    bg=PANEL
+)
+condition_label.pack()
+
+temp_label = tk.Label(
+    weather_panel,
+    text="72°F",
+    font=("Arial", 45, "bold"),
+    fg=CYAN,
+    bg=PANEL
+)
+temp_label.pack(pady=(15, 0))
+
+feels_label = tk.Label(
+    weather_panel,
+    text="Feels like 70°F",
+    font=("Arial", 12),
+    fg=GRAY,
+    bg=PANEL
+)
+feels_label.pack(pady=(0, 20))
+
+# ==========================================
+# WEATHER DETAILS
+# ==========================================
+
+details = tk.Frame(
+    weather_panel,
+    bg=PANEL
+)
+details.pack(fill="x", padx=10, pady=10)
+
+details.grid_columnconfigure(0, weight=1)
+details.grid_columnconfigure(1, weight=1)
+
+def create_detail(parent, title, value, column):
+    card = tk.Frame(
+        parent,
+        bg=BG,
+        padx=5,
+        pady=12
+    )
+    card.grid(
+        row=0,
+        column=column,
+        sticky="nsew",
+        padx=5
+    )
+
+    tk.Label(
+        card,
+        text=title,
+        font=("Arial", 8, "bold"),
+        fg=GRAY,
+        bg=BG
+    ).pack()
+
+    label = tk.Label(
+        card,
+        text=value,
+        font=("Arial", 22, "bold"),
+        fg=CYAN,
+        bg=BG
+    )
+    label.pack(pady=5)
+
+    return label
+
+rain_value = create_detail(
+    details,
+    "RAIN PROBABILITY",
+    "10%",
+    0
+)
+
+snow_value = create_detail(
+    details,
+    "SNOW PROBABILITY",
+    "0%",
+    1
+)
+
+# ==========================================
+# REFRESH WEATHER
+# ==========================================
+
+def update_weather():
+    weather = random.choice(weather_options)
+
+    temperature = random.randint(
+        weather["temp_range"][0],
+        weather["temp_range"][1]
+    )
+
+    feels_like = temperature + random.randint(-6, 4)
+
+    rain = random.randint(
+        weather["rain"][0],
+        weather["rain"][1]
+    )
+
+    snow = random.randint(
+        weather["snow"][0],
+        weather["snow"][1]
+    )
+
+    condition_icon.config(text=weather["icon"])
+    condition_label.config(text=weather["condition"])
+
+    temp_label.config(text=f"{temperature}°F")
+    feels_label.config(text=f"Feels like {feels_like}°F")
+
+    rain_value.config(text=f"{rain}%")
+    snow_value.config(text=f"{snow}%")
+
+    date_label.config(
+        text=datetime.now().strftime("%A, %B %d")
+    )
+
+# ==========================================
+# WEATHER REFRESH BUTTON
+# ==========================================
+
+refresh_button = tk.Button(
+    weather_panel,
+    text="REFRESH WEATHER",
+    font=("Arial", 10, "bold"),
+    fg=BG,
+    bg=CYAN,
+    activebackground=WHITE,
+    activeforeground=BG,
+    relief="flat",
+    cursor="hand2",
+    padx=20,
+    pady=10,
+    command=update_weather
+)
+refresh_button.pack(pady=15)
 
 # ==========================================
 # DASHBOARD FOOTER
@@ -386,15 +683,14 @@ slider.pack(pady=0)
 
 tk.Label(
     dashboard_frame,
-    text="DRIVE SMART  •  DRIVE SAFE  |  FUEL SYSTEM ONLINE",
+    text="DRIVE SMART  •  DRIVE SAFE  |  VOLT SYSTEM ONLINE",
     font=("Arial", 8, "bold"),
     fg="#435366",
     bg=BG
-).pack(side="bottom", pady=8)
-
+).pack(side="bottom", pady=10)
 
 # ==========================================
-# START DRIVE BUTTON
+# START DRIVE
 # ==========================================
 
 def start_drive():
@@ -402,14 +698,17 @@ def start_drive():
     welcome_frame.pack_forget()
 
     dashboard_frame.pack(
-        expand=True,
-        fill="both"
+        fill="both",
+        expand=True
     )
 
     update_fuel(fuel)
-
     slider.set(fuel)
+    update_weather()
 
+# ==========================================
+# START DRIVE BUTTON
+# ==========================================
 
 start_button = tk.Button(
     welcome_frame,
@@ -427,13 +726,11 @@ start_button = tk.Button(
 )
 start_button.pack(pady=30)
 
-
 # ==========================================
 # LOADING ANIMATION
 # ==========================================
 
 current_progress = 0
-
 
 def load():
 
@@ -456,18 +753,19 @@ def load():
             status.config(text="Ready to go!")
 
         current_progress += 2
+
         root.after(40, load)
 
     else:
         loading_frame.pack_forget()
+
         welcome_frame.pack(
-            expand=True,
-            fill="both"
+            fill="both",
+            expand=True
         )
 
-
 # ==========================================
-# START APPLICATION
+# INITIALIZE APPLICATION
 # ==========================================
 
 root.after(500, load)
