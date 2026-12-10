@@ -8,7 +8,7 @@ from datetime import datetime
 # VEHICLE SETTINGS
 # ==========================================
 
-TANK_SIZE = 15
+TANK_SIZE = 20
 MPG = 28
 fuel = 75
 
